@@ -1,5 +1,7 @@
 // Copyright (c) ZeroC, Inc.
 
+// icefmt: ignore-file
+
 module Test
 {
     struct s1               // Illegal empty struct
@@ -52,5 +54,11 @@ module Test
     struct s11
     {
         long                // Missing data member name
+    }
+
+    struct s12
+    {
+        int x =
+            "abc";          // Type mismatch, on the initializer's line
     }
 }
