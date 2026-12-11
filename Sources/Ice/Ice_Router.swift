@@ -294,7 +294,7 @@ public extension RouterPrx {
 
 /// This interface should be implemented by services implementing the
 /// Ice::Router interface. It should be advertised through an Ice
-/// object with the identity `Ice/RouterFinder'. This allows clients to
+/// object with the identity Ice/RouterFinder. This allows clients to
 /// retrieve the router proxy with just the endpoint information of the
 /// service.
 ///
@@ -380,7 +380,7 @@ public extension InputStream {
 
 /// This interface should be implemented by services implementing the
 /// Ice::Router interface. It should be advertised through an Ice
-/// object with the identity `Ice/RouterFinder'. This allows clients to
+/// object with the identity Ice/RouterFinder. This allows clients to
 /// retrieve the router proxy with just the endpoint information of the
 /// service.
 ///
@@ -539,7 +539,7 @@ public struct RouterFinderDisp: Disp {
 
 /// This interface should be implemented by services implementing the
 /// Ice::Router interface. It should be advertised through an Ice
-/// object with the identity `Ice/RouterFinder'. This allows clients to
+/// object with the identity Ice/RouterFinder. This allows clients to
 /// retrieve the router proxy with just the endpoint information of the
 /// service.
 public protocol RouterFinder {
@@ -601,7 +601,7 @@ public extension Router {
 
 /// This interface should be implemented by services implementing the
 /// Ice::Router interface. It should be advertised through an Ice
-/// object with the identity `Ice/RouterFinder'. This allows clients to
+/// object with the identity Ice/RouterFinder. This allows clients to
 /// retrieve the router proxy with just the endpoint information of the
 /// service.
 ///

@@ -442,7 +442,7 @@ public:
 /**
  * This interface should be implemented by services implementing the
  * Ice::Locator interface. It should be advertised through an Ice
- * object with the identity `Ice/LocatorFinder'. This allows clients
+ * object with the identity <code>Ice/LocatorFinder</code>. This allows clients
  * to retrieve the locator proxy with just the endpoint information of
  * the service.
  * \headerfile Ice/Ice.h
@@ -895,7 +895,7 @@ protected:
 /**
  * This interface should be implemented by services implementing the
  * Ice::Locator interface. It should be advertised through an Ice
- * object with the identity `Ice/LocatorFinder'. This allows clients
+ * object with the identity <code>Ice/LocatorFinder</code>. This allows clients
  * to retrieve the locator proxy with just the endpoint information of
  * the service.
  * \headerfile Ice/Ice.h
@@ -2545,7 +2545,7 @@ inline bool operator<(const LocatorRegistry& lhs, const LocatorRegistry& rhs)
 /**
  * This interface should be implemented by services implementing the
  * Ice::Locator interface. It should be advertised through an Ice
- * object with the identity `Ice/LocatorFinder'. This allows clients
+ * object with the identity <code>Ice/LocatorFinder</code>. This allows clients
  * to retrieve the locator proxy with just the endpoint information of
  * the service.
  * \headerfile Ice/Ice.h

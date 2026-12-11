@@ -172,7 +172,7 @@ public:
 /**
  * This interface should be implemented by services implementing the
  * Ice::Router interface. It should be advertised through an Ice
- * object with the identity `Ice/RouterFinder'. This allows clients to
+ * object with the identity <code>Ice/RouterFinder</code>. This allows clients to
  * retrieve the router proxy with just the endpoint information of the
  * service.
  * \headerfile Ice/Ice.h
@@ -420,7 +420,7 @@ protected:
 /**
  * This interface should be implemented by services implementing the
  * Ice::Router interface. It should be advertised through an Ice
- * object with the identity `Ice/RouterFinder'. This allows clients to
+ * object with the identity <code>Ice/RouterFinder</code>. This allows clients to
  * retrieve the router proxy with just the endpoint information of the
  * service.
  * \headerfile Ice/Ice.h
@@ -1137,7 +1137,7 @@ inline bool operator<(const Router& lhs, const Router& rhs)
 /**
  * This interface should be implemented by services implementing the
  * Ice::Router interface. It should be advertised through an Ice
- * object with the identity `Ice/RouterFinder'. This allows clients to
+ * object with the identity <code>Ice/RouterFinder</code>. This allows clients to
  * retrieve the router proxy with just the endpoint information of the
  * service.
  * \headerfile Ice/Ice.h

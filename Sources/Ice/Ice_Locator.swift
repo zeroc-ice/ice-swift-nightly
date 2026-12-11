@@ -878,7 +878,7 @@ public extension LocatorRegistryPrx {
 
 /// This interface should be implemented by services implementing the
 /// Ice::Locator interface. It should be advertised through an Ice
-/// object with the identity `Ice/LocatorFinder'. This allows clients
+/// object with the identity Ice/LocatorFinder. This allows clients
 /// to retrieve the locator proxy with just the endpoint information of
 /// the service.
 ///
@@ -964,7 +964,7 @@ public extension InputStream {
 
 /// This interface should be implemented by services implementing the
 /// Ice::Locator interface. It should be advertised through an Ice
-/// object with the identity `Ice/LocatorFinder'. This allows clients
+/// object with the identity Ice/LocatorFinder. This allows clients
 /// to retrieve the locator proxy with just the endpoint information of
 /// the service.
 ///
@@ -1201,7 +1201,7 @@ public struct LocatorFinderDisp: Disp {
 
 /// This interface should be implemented by services implementing the
 /// Ice::Locator interface. It should be advertised through an Ice
-/// object with the identity `Ice/LocatorFinder'. This allows clients
+/// object with the identity Ice/LocatorFinder. This allows clients
 /// to retrieve the locator proxy with just the endpoint information of
 /// the service.
 public protocol LocatorFinder {
@@ -1316,7 +1316,7 @@ public extension LocatorRegistry {
 
 /// This interface should be implemented by services implementing the
 /// Ice::Locator interface. It should be advertised through an Ice
-/// object with the identity `Ice/LocatorFinder'. This allows clients
+/// object with the identity Ice/LocatorFinder. This allows clients
 /// to retrieve the locator proxy with just the endpoint information of
 /// the service.
 ///

@@ -126,7 +126,7 @@ public:
  * implementations and can be used by clients to find available Ice
  * locators on the network.
  *
- * Ice locator implementations provide a well-known `Ice/LocatorLookup'
+ * Ice locator implementations provide a well-known <code>Ice/LocatorLookup</code>
  * object accessible through UDP multicast. Clients typically make a
  * multicast findLocator request to find the locator proxy.
  * @see LookupReply
@@ -270,7 +270,7 @@ protected:
  * implementations and can be used by clients to find available Ice
  * locators on the network.
  *
- * Ice locator implementations provide a well-known `Ice/LocatorLookup'
+ * Ice locator implementations provide a well-known <code>Ice/LocatorLookup</code>
  * object accessible through UDP multicast. Clients typically make a
  * multicast findLocator request to find the locator proxy.
  * @see LookupReply
@@ -779,7 +779,7 @@ inline bool operator<(const LookupReply& lhs, const LookupReply& rhs)
  * implementations and can be used by clients to find available Ice
  * locators on the network.
  *
- * Ice locator implementations provide a well-known `Ice/LocatorLookup'
+ * Ice locator implementations provide a well-known <code>Ice/LocatorLookup</code>
  * object accessible through UDP multicast. Clients typically make a
  * multicast findLocator request to find the locator proxy.
  * @see LookupReply
