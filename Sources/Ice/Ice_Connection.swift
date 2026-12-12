@@ -301,8 +301,8 @@ public struct HeaderDictHelper {
     ///
     /// - returns: `HeaderDict` - The dictionary read from the stream.
     public static func read(from istr: InputStream) throws -> HeaderDict {
-        let sz = try Swift.Int(istr.readSize())
-        var v = HeaderDict()
+        let sz = try istr.readAndCheckSeqSize(minSize: 2)
+        var v = HeaderDict(minimumCapacity: sz)
         for _ in 0 ..< sz {
             let key: Swift.String = try istr.read()
             let value: Swift.String = try istr.read()

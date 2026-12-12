@@ -28,8 +28,8 @@ public struct MXStringIntDictHelper {
     ///
     /// - returns: `MXStringIntDict` - The dictionary read from the stream.
     public static func read(from istr: InputStream) throws -> MXStringIntDict {
-        let sz = try Swift.Int(istr.readSize())
-        var v = MXStringIntDict()
+        let sz = try istr.readAndCheckSeqSize(minSize: 5)
+        var v = MXStringIntDict(minimumCapacity: sz)
         for _ in 0 ..< sz {
             let key: Swift.String = try istr.read()
             let value: Swift.Int32 = try istr.read()
@@ -309,8 +309,8 @@ public struct MXMetricsViewHelper {
     ///
     /// - returns: `MXMetricsView` - The dictionary read from the stream.
     public static func read(from istr: InputStream) throws -> MXMetricsView {
-        let sz = try Swift.Int(istr.readSize())
-        var v = MXMetricsView()
+        let sz = try istr.readAndCheckSeqSize(minSize: 2)
+        var v = MXMetricsView(minimumCapacity: sz)
         for _ in 0 ..< sz {
             let key: Swift.String = try istr.read()
             let value: MXMetricsMap = try MXMetricsMapHelper.read(from: istr)

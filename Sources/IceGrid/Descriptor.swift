@@ -28,8 +28,8 @@ public struct StringStringDictHelper {
     ///
     /// - returns: `StringStringDict` - The dictionary read from the stream.
     public static func read(from istr: Ice.InputStream) throws -> StringStringDict {
-        let sz = try Swift.Int(istr.readSize())
-        var v = StringStringDict()
+        let sz = try istr.readAndCheckSeqSize(minSize: 2)
+        var v = StringStringDict(minimumCapacity: sz)
         for _ in 0 ..< sz {
             let key: Swift.String = try istr.read()
             let value: Swift.String = try istr.read()
@@ -297,8 +297,8 @@ public struct PropertySetDescriptorDictHelper {
     ///
     /// - returns: `PropertySetDescriptorDict` - The dictionary read from the stream.
     public static func read(from istr: Ice.InputStream) throws -> PropertySetDescriptorDict {
-        let sz = try Swift.Int(istr.readSize())
-        var v = PropertySetDescriptorDict()
+        let sz = try istr.readAndCheckSeqSize(minSize: 3)
+        var v = PropertySetDescriptorDict(minimumCapacity: sz)
         for _ in 0 ..< sz {
             let key: Swift.String = try istr.read()
             let value: PropertySetDescriptor = try istr.read()
@@ -1264,8 +1264,8 @@ public struct TemplateDescriptorDictHelper {
     ///
     /// - returns: `TemplateDescriptorDict` - The dictionary read from the stream.
     public static func read(from istr: Ice.InputStream) throws -> TemplateDescriptorDict {
-        let sz = try Swift.Int(istr.readSize())
-        var v = TemplateDescriptorDict()
+        let sz = try istr.readAndCheckSeqSize(minSize: 4)
+        var v = TemplateDescriptorDict(minimumCapacity: sz)
         for _ in 0 ..< sz {
             let key: Swift.String = try istr.read()
             let value: TemplateDescriptor = try istr.read()
@@ -1570,8 +1570,8 @@ public struct NodeDescriptorDictHelper {
     ///
     /// - returns: `NodeDescriptorDict` - The dictionary read from the stream.
     public static func read(from istr: Ice.InputStream) throws -> NodeDescriptorDict {
-        let sz = try Swift.Int(istr.readSize())
-        var v = NodeDescriptorDict()
+        let sz = try istr.readAndCheckSeqSize(minSize: 7)
+        var v = NodeDescriptorDict(minimumCapacity: sz)
         for _ in 0 ..< sz {
             let key: Swift.String = try istr.read()
             let value: NodeDescriptor = try istr.read()

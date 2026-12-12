@@ -103,8 +103,8 @@ public struct StringObjectProxyDictHelper {
     ///
     /// - returns: `StringObjectProxyDict` - The dictionary read from the stream.
     public static func read(from istr: Ice.InputStream) throws -> StringObjectProxyDict {
-        let sz = try Swift.Int(istr.readSize())
-        var v = StringObjectProxyDict()
+        let sz = try istr.readAndCheckSeqSize(minSize: 3)
+        var v = StringObjectProxyDict(minimumCapacity: sz)
         for _ in 0 ..< sz {
             let key: Swift.String = try istr.read()
             let value: Ice.ObjectPrx? = try istr.read(Ice.ObjectPrx.self)

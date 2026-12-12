@@ -168,8 +168,8 @@ public struct QoSHelper {
     ///
     /// - returns: `QoS` - The dictionary read from the stream.
     public static func read(from istr: Ice.InputStream) throws -> QoS {
-        let sz = try Swift.Int(istr.readSize())
-        var v = QoS()
+        let sz = try istr.readAndCheckSeqSize(minSize: 2)
+        var v = QoS(minimumCapacity: sz)
         for _ in 0 ..< sz {
             let key: Swift.String = try istr.read()
             let value: Swift.String = try istr.read()
@@ -458,8 +458,8 @@ public struct TopicDictHelper {
     ///
     /// - returns: `TopicDict` - The dictionary read from the stream.
     public static func read(from istr: Ice.InputStream) throws -> TopicDict {
-        let sz = try Swift.Int(istr.readSize())
-        var v = TopicDict()
+        let sz = try istr.readAndCheckSeqSize(minSize: 3)
+        var v = TopicDict(minimumCapacity: sz)
         for _ in 0 ..< sz {
             let key: Swift.String = try istr.read()
             let value: TopicPrx? = try istr.read(TopicPrx.self)
