@@ -298,13 +298,14 @@ namespace
         PCCERT_CONTEXT next = nullptr;
         do
         {
-            if ((next = CertFindCertificateInStore(
-                     source,
-                     X509_ASN_ENCODING | PKCS_7_ASN_ENCODING,
-                     0,
-                     findType,
-                     findParam,
-                     next)) != nullptr)
+            next = CertFindCertificateInStore(
+                source,
+                X509_ASN_ENCODING | PKCS_7_ASN_ENCODING,
+                0,
+                findType,
+                findParam,
+                next);
+            if (next != nullptr)
             {
                 if (!CertAddCertificateContextToStore(target, next, CERT_STORE_ADD_ALWAYS, nullptr))
                 {
@@ -528,13 +529,14 @@ namespace
                         PCCERT_CONTEXT next = nullptr;
                         do
                         {
-                            if ((next = CertFindCertificateInStore(
-                                     store,
-                                     X509_ASN_ENCODING | PKCS_7_ASN_ENCODING,
-                                     0,
-                                     CERT_FIND_ANY,
-                                     nullptr,
-                                     next)) != nullptr)
+                            next = CertFindCertificateInStore(
+                                store,
+                                X509_ASN_ENCODING | PKCS_7_ASN_ENCODING,
+                                0,
+                                CERT_FIND_ANY,
+                                nullptr,
+                                next);
+                            if (next != nullptr)
                             {
                                 if (CertCompareIntegerBlob(&serial, &next->pCertInfo->SerialNumber))
                                 {
@@ -580,13 +582,14 @@ namespace
             PCCERT_CONTEXT next = nullptr;
             do
             {
-                if ((next = CertFindCertificateInStore(
-                         store,
-                         X509_ASN_ENCODING | PKCS_7_ASN_ENCODING,
-                         0,
-                         CERT_FIND_ANY,
-                         nullptr,
-                         next)) != nullptr)
+                next = CertFindCertificateInStore(
+                    store,
+                    X509_ASN_ENCODING | PKCS_7_ASN_ENCODING,
+                    0,
+                    CERT_FIND_ANY,
+                    nullptr,
+                    next);
+                if (next != nullptr)
                 {
                     // CertFindCertificateInStore frees the context passed as pPrevCertContext on the next iteration
                     // (and frees the last one when it returns null). Duplicate the context to keep an owned reference
@@ -1069,11 +1072,11 @@ Schannel::SSLEngine::initialize()
                         outLength,
                         CRYPT_DECODE_ALLOC_FLAG,
                         nullptr,
-                        &keyInfo,
+                        static_cast<void*>(&keyInfo),
                         &decodedLength))
                 {
                     // Check that we are using an RSA Key.
-                    if (strcmp(keyInfo->Algorithm.pszObjId, szOID_RSA_RSA))
+                    if (strcmp(keyInfo->Algorithm.pszObjId, szOID_RSA_RSA) != 0)
                     {
                         ostringstream os;
                         os << "SSL transport: unknown key algorithm: '" << keyInfo->Algorithm.pszObjId << "'";
@@ -1088,7 +1091,7 @@ Schannel::SSLEngine::initialize()
                             keyInfo->PrivateKey.cbData,
                             CRYPT_DECODE_ALLOC_FLAG,
                             nullptr,
-                            &key,
+                            static_cast<void*>(&key),
                             &outLength))
                     {
                         ostringstream os;
@@ -1108,7 +1111,7 @@ Schannel::SSLEngine::initialize()
                             outLength,
                             CRYPT_DECODE_ALLOC_FLAG,
                             nullptr,
-                            &key,
+                            static_cast<void*>(&key),
                             &outLength))
                     {
                         ostringstream os;
@@ -1449,7 +1452,7 @@ Schannel::SSLEngine::validationCallback(
 {
     // Build the peer certificate chain and verify it.
     PCCERT_CONTEXT cert = nullptr;
-    SECURITY_STATUS err = QueryContextAttributes(&ssl, SECPKG_ATTR_REMOTE_CERT_CONTEXT, &cert);
+    SECURITY_STATUS err = QueryContextAttributes(&ssl, SECPKG_ATTR_REMOTE_CERT_CONTEXT, static_cast<void*>(&cert));
 
     if (err && (err != SEC_E_NO_CREDENTIALS || certificateRequired))
     {

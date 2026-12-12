@@ -3743,7 +3743,7 @@ Slice::Struct::usesClasses() const
         DataMemberPtr q = dynamic_pointer_cast<DataMember>(p);
         if (q)
         {
-            if (q->type()->usesClasses())
+            if (q->type() && q->type()->usesClasses())
             {
                 return true;
             }
@@ -3830,7 +3830,7 @@ Slice::Sequence::setTypeMetadata(MetadataList metadata)
 bool
 Slice::Sequence::usesClasses() const
 {
-    return _type->usesClasses();
+    return _type && _type->usesClasses();
 }
 
 size_t
@@ -3918,7 +3918,7 @@ Slice::Dictionary::setValueMetadata(MetadataList metadata)
 bool
 Slice::Dictionary::usesClasses() const
 {
-    return _valueType->usesClasses();
+    return _valueType && _valueType->usesClasses();
 }
 
 size_t
@@ -4685,7 +4685,7 @@ Slice::Unit::setSeenDefinition()
 void
 Slice::Unit::error(const SourceSpan& span, string_view message)
 {
-    emitError(span.filename, span.firstLine, message);
+    _diagnosticHandler({Diagnostic::Severity::Error, span, string{message}});
     _errors++;
 }
 
@@ -4698,7 +4698,7 @@ Slice::Unit::warning(const SourceSpan& span, WarningCategory category, string_vi
     // Determine whether the warning should be ignored by checking for any 'suppress-warning' metadata in this context.
     if (!dc->isSuppressed(category))
     {
-        emitWarning(span.filename, span.firstLine, message);
+        _diagnosticHandler({Diagnostic::Severity::Warning, span, string{message}});
     }
 }
 
@@ -4946,7 +4946,8 @@ Slice::Unit::getTopLevelModules(const string& file) const
 Slice::Unit::Unit(string languageName, UnitOptions options)
     : _languageName(std::move(languageName)),
       _all(options.all),
-      _defaultMappedName(std::move(options.defaultMappedName))
+      _defaultMappedName(std::move(options.defaultMappedName)),
+      _diagnosticHandler(std::move(options.diagnosticHandler))
 {
     if (!_languageName.empty())
     {
