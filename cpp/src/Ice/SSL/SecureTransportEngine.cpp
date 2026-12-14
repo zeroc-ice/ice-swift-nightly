@@ -849,14 +849,21 @@ SecureTransport::SSLEngine::validationCallback(SecTrustRef trust, const Connecti
     }
 
     // Do not allow to fetch missing intermediate certificates from the network.
-    if ((err = SecTrustSetNetworkFetchAllowed(trust, false)))
+    err = SecTrustSetNetworkFetchAllowed(trust, false);
+    if (err != noErr)
     {
         throw SecurityException(__FILE__, __LINE__, "SSL transport: handshake failure:\n" + sslErrorToString(err));
     }
 
     UniqueRef<CFMutableArrayRef> policies(CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks));
-    // Add SSL trust policy if we need to check the certificate name, otherwise use basic x509 policy.
-    if (getCheckCertName() && !host.empty())
+    // Use the SSL client policy for a client's certificate. For a server's certificate, use the SSL server policy if we
+    // need to check the certificate name, otherwise use the basic x509 policy.
+    if (info->incoming)
+    {
+        UniqueRef<SecPolicyRef> policy(SecPolicyCreateSSL(false, nullptr));
+        CFArrayAppendValue(policies.get(), policy.get());
+    }
+    else if (getCheckCertName() && !host.empty())
     {
         UniqueRef<CFStringRef> hostref(toCFString(string(host)));
         UniqueRef<SecPolicyRef> policy(SecPolicyCreateSSL(true, hostref.get()));
@@ -888,7 +895,8 @@ SecureTransport::SSLEngine::validationCallback(SecTrustRef trust, const Connecti
         CFArrayAppendValue(policies.get(), revocationPolicy.get());
     }
 
-    if ((err = SecTrustSetPolicies(trust, policies.get())))
+    err = SecTrustSetPolicies(trust, policies.get());
+    if (err != noErr)
     {
         throw SecurityException(__FILE__, __LINE__, "SSL transport: handshake failure:\n" + sslErrorToString(err));
     }

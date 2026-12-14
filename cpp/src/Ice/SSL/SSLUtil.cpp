@@ -238,13 +238,9 @@ namespace
     string certNameToString(CERT_NAME_BLOB* certName)
     {
         assert(certName);
-        DWORD length = 0;
-        if ((length = CertNameToStr(
-                 X509_ASN_ENCODING,
-                 certName,
-                 CERT_OID_NAME_STR | CERT_NAME_STR_REVERSE_FLAG,
-                 nullptr,
-                 0)) == 0)
+        DWORD length =
+            CertNameToStr(X509_ASN_ENCODING, certName, CERT_OID_NAME_STR | CERT_NAME_STR_REVERSE_FLAG, nullptr, 0);
+        if (length == 0)
         {
             throw CertificateEncodingException(__FILE__, __LINE__, IceInternal::lastErrorToString());
         }
@@ -307,7 +303,7 @@ Ice::SSL::getSubjectAltNames(PCCERT_CONTEXT cert)
                 extension->Value.cbData,
                 CRYPT_DECODE_ALLOC_FLAG,
                 nullptr,
-                &altName,
+                static_cast<void*>(&altName),
                 &length))
         {
             throw CertificateEncodingException(__FILE__, __LINE__, IceInternal::lastErrorToString());
@@ -438,7 +434,7 @@ Ice::SSL::decodeCertificate(const string& data)
             derLength,
             CRYPT_DECODE_ALLOC_FLAG,
             nullptr,
-            &cert,
+            static_cast<void*>(&cert),
             &decodedLeng))
     {
         throw CertificateEncodingException(__FILE__, __LINE__, IceInternal::lastErrorToString());
