@@ -67,23 +67,23 @@ let package = Package(
         ),
         .binaryTarget(
             name: "IceCpp",
-            url: "https://download.zeroc.com/ice/nightly/3.9/Ice-3.9.0-nightly.20261227.1.xcframework.zip",
-            checksum: "46df942f485b69fb7601704e5a4e1d1f5b0c48368b37fec5d09ec9a51afdfb2e"
+            url: "https://download.zeroc.com/ice/nightly/3.9/Ice-3.9.0-nightly.20261228.1.xcframework.zip",
+            checksum: "aad6450754cb96edfdd9ec1251d7f153db938902e99c7aa4b9833c4f3489a76f"
         ),
         .binaryTarget(
             name: "IceDiscoveryCpp",
-            url: "https://download.zeroc.com/ice/nightly/3.9/IceDiscovery-3.9.0-nightly.20261227.1.xcframework.zip",
-            checksum: "ec1b980f4efa4edb338ec69cb0ead2a313212a5eea9a40c74aa9bd5c66599f87"
+            url: "https://download.zeroc.com/ice/nightly/3.9/IceDiscovery-3.9.0-nightly.20261228.1.xcframework.zip",
+            checksum: "32e0ced14de258b689a275f33945c1869175a7c7070dfabf6a8e5042b3aa4270"
         ),
         .binaryTarget(
             name: "IceLocatorDiscoveryCpp",
-            url: "https://download.zeroc.com/ice/nightly/3.9/IceLocatorDiscovery-3.9.0-nightly.20261227.1.xcframework.zip",
-            checksum: "187f353c343542ef5d0614070873bfed96c751a1f1cb4307ef088a5a8f708bb2"
+            url: "https://download.zeroc.com/ice/nightly/3.9/IceLocatorDiscovery-3.9.0-nightly.20261228.1.xcframework.zip",
+            checksum: "26cb54e5783c9ed21c745329d512315e8d182c41d079102e802e5d641205578b"
         ),
         .binaryTarget(
             name: "slice2swift",
-            url: "https://download.zeroc.com/ice/nightly/3.9/slice2swift-3.9.0-nightly.20261227.1.artifactbundle.zip",
-            checksum: "142bacafe2d1b3c88a907217e085aeddb191ad12c0d9e5f4e5913c70c314f280"
+            url: "https://download.zeroc.com/ice/nightly/3.9/slice2swift-3.9.0-nightly.20261228.1.artifactbundle.zip",
+            checksum: "9243a7136eb8193ff50b092de1e81d92952241b5a75d4cd28f555ff665974218"
         ),
         .plugin(
             name: "CompileSlice",
